@@ -2885,42 +2885,44 @@ class DfacmAcmBroadcast(star.Star):
         return ImageFont.truetype(f"/usr/share/fonts/opentype/noto/{name}", size)
 
     def _render_ac_card(self, item: dict, output_dir: Path) -> Path:
-        """Render a dark neon competition-style AC card."""
+        """Render a brand-aligned AC card with readable problem details."""
         width, height = 1200, 680
-        image = Image.new("RGBA", (width, height), "#0d1120")
+        image = Image.new("RGBA", (width, height), "#edf3fa")
         draw = ImageDraw.Draw(image)
-
         for y in range(height):
             ratio = y / height
             color = (
-                14 + int(8 * ratio),
-                18 + int(8 * ratio),
-                34 + int(20 * ratio),
+                243 - int(5 * ratio),
+                247 - int(3 * ratio),
+                252 - int(1 * ratio),
                 255,
             )
             draw.line((0, y, width, y), fill=color)
 
         glow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         glow_draw = ImageDraw.Draw(glow)
-        glow_draw.ellipse((760, -180, 1300, 360), fill=(50, 43, 170, 65))
-        glow_draw.ellipse((-240, 420, 420, 900), fill=(126, 37, 126, 45))
-        glow = glow.filter(ImageFilter.GaussianBlur(70))
+        glow_draw.ellipse((770, -205, 1285, 270), fill=(42, 92, 170, 35))
+        glow_draw.ellipse((-260, 465, 390, 925), fill=(201, 162, 39, 18))
+        glow = glow.filter(ImageFilter.GaussianBlur(72))
         image = Image.alpha_composite(image, glow)
-        draw = ImageDraw.Draw(image)
 
-        outer = (38, 28, width - 38, height - 28)
+        shadow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+        shadow_draw = ImageDraw.Draw(shadow)
+        shadow_draw.rounded_rectangle(
+            (38, 34, 1162, 658), radius=28, fill=(28, 53, 91, 22)
+        )
+        shadow = shadow.filter(ImageFilter.GaussianBlur(15))
+        image = Image.alpha_composite(image, shadow)
+        draw = ImageDraw.Draw(image)
         draw.rounded_rectangle(
-            outer, radius=30, fill="#101527", outline="#3b3c86", width=3
+            (36, 26, 1164, 650),
+            radius=28,
+            fill="#ffffff",
+            outline="#d7e1ef",
+            width=2,
         )
 
-        grid = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-        grid_draw = ImageDraw.Draw(grid)
-        for x in range(70, width - 50, 52):
-            grid_draw.line((x, 40, x, height - 48), fill=(72, 77, 138, 22), width=1)
-        for y in range(70, height - 40, 52):
-            grid_draw.line((54, y, width - 54, y), fill=(72, 77, 138, 18), width=1)
-        image = Image.alpha_composite(image, grid)
-        draw = ImageDraw.Draw(image)
+        draw.rounded_rectangle((36, 26, 1164, 38), radius=6, fill="#2a5caa")
 
         def fit(value: str, font, max_width: int) -> str:
             value = str(value)
@@ -2932,221 +2934,223 @@ class DfacmAcmBroadcast(star.Star):
                 value = value[:-1]
             return value + "…"
 
-        def text(xy, value: str, size: int, fill: str, bold: bool = False, anchor=None):
+        def text(
+            xy,
+            value: str,
+            size: int,
+            fill: str,
+            bold: bool = False,
+            anchor=None,
+        ):
             draw.text(
                 xy, str(value), font=self._font(size, bold), fill=fill, anchor=anchor
             )
 
-        def chip(x: int, y: int, label: str, border: str, color: str, fill: str) -> int:
-            font = self._font(19, True)
+        def chip(
+            x: int,
+            y: int,
+            label: str,
+            border: str,
+            color: str,
+            fill: str,
+            max_right: int,
+            font_size: int = 17,
+        ) -> int:
+            font = self._font(font_size, True)
             bbox = draw.textbbox((0, 0), label, font=font)
-            chip_width = bbox[2] - bbox[0] + 34
+            chip_width = bbox[2] - bbox[0] + 28
+            available_width = max_right - x
+            if available_width < 54:
+                return x
+            if chip_width > available_width:
+                label = fit(label, font, max(1, available_width - 28))
+                bbox = draw.textbbox((0, 0), label, font=font)
+                chip_width = bbox[2] - bbox[0] + 28
             draw.rounded_rectangle(
-                (x, y, x + chip_width, y + 40),
-                radius=20,
+                (x, y, x + chip_width, y + 36),
+                radius=18,
                 fill=fill,
                 outline=border,
-                width=2,
+                width=1,
             )
             draw.text(
-                (x + chip_width / 2, y + 20), label, font=font, fill=color, anchor="mm"
+                (x + chip_width / 2, y + 18),
+                label,
+                font=font,
+                fill=color,
+                anchor="mm",
             )
             return x + chip_width + 12
 
-        def neon_line(points, color=(67, 242, 183, 255), width_px=4):
-            nonlocal image, draw
-            layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-            layer_draw = ImageDraw.Draw(layer)
-            layer_draw.line(
-                points, fill=(*color[:3], 150), width=width_px + 12, joint="curve"
-            )
-            layer = layer.filter(ImageFilter.GaussianBlur(10))
-            image = Image.alpha_composite(image, layer)
-            draw = ImageDraw.Draw(image)
-            draw.line(points, fill=color, width=width_px, joint="curve")
-
         # Brand header.
-        text((80, 67), "< />", 40, "#32efb3", True)
-        text((180, 56), "d&f算法网", 35, "#f0f3ff", True)
-        text((183, 101), "ONLINE JUDGE", 18, "#8f93c7", False)
-        text((665, 64), "用代码书写更好的自己", 17, "#7b7fae", False)
-
-        # Accepted status panel.
-        status_box = (878, 54, 1130, 148)
         draw.rounded_rectangle(
-            status_box, radius=25, fill="#102b2b", outline="#46f0b4", width=3
+            (76, 59, 124, 107), radius=13, fill="#2a5caa"
         )
-        neon_line(
-            [(914, 102), (930, 118), (961, 82)], color=(67, 242, 183, 255), width_px=8
-        )
-        text((980, 76), "ACCEPTED", 22, "#55f5bd", True)
-        text((980, 109), "+1 AC", 29, "#55f5bd", True)
+        text((100, 83), "d&f", 17, "#ffffff", True, "mm")
+        text((143, 56), "d&f算法网", 30, "#1a2940", True)
+        text((145, 95), "算法训练 · 记录每一次进步", 17, "#60728e")
+        draw.line((466, 61, 466, 108), fill="#e2e9f2", width=2)
+        text((493, 72), "每个人都能在算法竞赛中找到自己的 final", 17, "#647590")
 
-        # User summary.
-        avatar_center = (148, 246)
-        draw.ellipse((80, 178, 216, 314), fill="#22254a", outline="#7b68f2", width=5)
+        status_box = (940, 58, 1122, 108)
+        draw.rounded_rectangle(
+            status_box,
+            radius=22,
+            fill="#edf8f1",
+            outline="#b9e3c9",
+            width=1,
+        )
+        draw.ellipse((956, 72, 976, 92), fill="#18794e")
+        draw.line((961, 82, 966, 87), fill="#ffffff", width=2)
+        draw.line((966, 87, 972, 77), fill="#ffffff", width=2)
+        text((987, 69), "答案正确", 17, "#18794e", True)
+        text((987, 91), "+1 题", 14, "#438966", True)
+
+        # Solver summary.
+        draw.ellipse(
+            (84, 139, 190, 245), fill="#edf2fb", outline="#b8cae6", width=3
+        )
         avatar_data = item.get("avatar_data")
         avatar_loaded = False
         if avatar_data:
             try:
                 avatar = Image.open(io.BytesIO(avatar_data)).convert("RGB")
-                avatar.thumbnail((116, 116), Image.Resampling.LANCZOS)
-                avatar_layer = Image.new("RGB", (116, 116), "#22254a")
+                avatar.thumbnail((88, 88), Image.Resampling.LANCZOS)
+                avatar_layer = Image.new("RGB", (88, 88), "#edf2fb")
                 avatar_layer.paste(
-                    avatar, ((116 - avatar.width) // 2, (116 - avatar.height) // 2)
+                    avatar, ((88 - avatar.width) // 2, (88 - avatar.height) // 2)
                 )
-                mask = Image.new("L", (116, 116), 0)
-                ImageDraw.Draw(mask).ellipse((0, 0, 115, 115), fill=255)
-                image.paste(avatar_layer, (90, 188), mask)
+                mask = Image.new("L", (88, 88), 0)
+                ImageDraw.Draw(mask).ellipse((0, 0, 87, 87), fill=255)
+                image.paste(avatar_layer, (93, 148), mask)
                 avatar_loaded = True
             except Exception:
                 self.logger.info("User avatar decode failed; using initial fallback")
+        draw = ImageDraw.Draw(image)
         if not avatar_loaded:
-            draw.ellipse((94, 192, 202, 300), outline="#4b3a9f", width=2)
             user_initial = (str(item.get("user", "A")).strip() or "A")[0].upper()
-            text(
-                (avatar_center[0], avatar_center[1]),
-                user_initial,
-                58,
-                "#f4f2ff",
-                True,
-                "mm",
-            )
-        draw.ellipse((186, 282, 218, 314), fill="#42efb5", outline="#101527", width=5)
+            text((137, 192), user_initial, 46, "#2a5caa", True, "mm")
+        draw.ellipse((164, 219, 194, 249), fill="#18794e", outline="#ffffff", width=3)
+        draw.line((171, 234, 176, 239), fill="#ffffff", width=2)
+        draw.line((176, 239, 187, 227), fill="#ffffff", width=2)
 
         user_font = self._font(40, True)
         text(
-            (260, 192),
-            fit(item.get("user", "未知用户"), user_font, 450),
+            (220, 145),
+            fit(item.get("user", "未知用户"), user_font, 690),
             40,
-            "#f4f2ff",
+            "#1a2940",
             True,
         )
-        total_text = f"累计完成 {item.get('total_count', 1)} 题  ·  当前排名 第 "
-        text((260, 246), total_text, 22, "#b8b9dc")
-        total_width = draw.textbbox((0, 0), total_text, font=self._font(22))[2]
+        total_text = f"累计通过 {item.get('total_count', 1)} 题   ·   站内排名第 "
+        text((222, 202), total_text, 21, "#60728e")
+        total_width = draw.textbbox((0, 0), total_text, font=self._font(21))[2]
         rank = str(item.get("rank", "未上榜"))
         try:
-            rank_color = (
-                "#48efb5"
-                if rank != "1000+" and int(rank) <= 100
-                else "#9a8cff"
-                if rank != "1000+" and int(rank) <= 1000
-                else "#777da9"
-            )
+            rank_color = "#9b7411" if rank != "1000+" and int(rank) <= 10 else "#2a5caa"
         except ValueError:
-            rank_color = "#777da9"
-        text((260 + total_width, 246), rank, 22, rank_color, True)
-        rank_width = draw.textbbox((0, 0), rank, font=self._font(22, True))[2]
-        text((260 + total_width + rank_width, 246), " 名", 22, "#b8b9dc")
-        x = 260
-        x = chip(
-            x, 282, f"QQ {item.get('qq', '未绑定')}", "#bd4b9b", "#f08ad1", "#281a42"
+            rank_color = "#60728e"
+        text((222 + total_width, 202), rank, 21, rank_color, True)
+        rank_width = draw.textbbox((0, 0), rank, font=self._font(21, True))[2]
+        text((222 + total_width + rank_width, 202), " 名", 21, "#60728e")
+        chip_x = chip(
+            220, 237, f"QQ {item.get('qq', '未绑定')}",
+            "#d5e1f1", "#526b8e", "#f4f7fb", 1100, 16,
         )
         chip(
-            x,
-            282,
-            f"累计第 {item.get('count_index', 1)} 题",
-            "#6562d5",
-            "#a5a2ff",
-            "#1d2148",
+            chip_x, 237, f"累计第 {item.get('count_index', 1)} 题",
+            "#e8d9a9", "#927018", "#fbf7e9", 1100, 16,
         )
 
-        # Decorative handwritten-like message.
-        text((1014, 245), "不断提交", 24, "#7779ae", False)
-        text((1032, 282), "不断变强！", 24, "#7779ae", False)
-        neon_line([(1012, 322), (1112, 302)], color=(67, 242, 183, 255), width_px=2)
-
-        # Problem panel.
-        panel = (70, 366, 1130, 560)
+        # Highlight the problem and first-accept position.
         draw.rounded_rectangle(
-            panel, radius=22, fill="#11182a", outline="#3b427b", width=2
+            (76, 320, 1124, 549),
+            radius=22,
+            fill="#f8fafd",
+            outline="#dce5f0",
+            width=2,
         )
-        draw.rounded_rectangle((70, 366, 84, 560), radius=7, fill="#43efb4")
+        draw.rounded_rectangle((76, 320, 88, 549), radius=6, fill="#2a5caa")
+        text((112, 346), "本次解题", 17, "#60728e", True)
+
         problem_id, problem_name = item.get("problem", "题目"), ""
         parts = str(item.get("problem", "题目")).split(None, 1)
         if len(parts) == 2:
             problem_id, problem_name = parts
-        text(
-            (112, 402), fit(problem_id, self._font(48, True), 215), 48, "#43efb4", True
+        draw.rounded_rectangle(
+            (108, 378, 278, 487), radius=16, fill="#eaf1fb"
         )
-        text((112, 467), "新的通过提交", 23, "#38dfaa", False)
         text(
-            (300, 409),
-            fit(problem_name, self._font(33, True), 480),
-            33,
-            "#f0f1ff",
+            (193, 414), fit(problem_id, self._font(38, True), 144),
+            38, "#2a5caa", True, "mm",
+        )
+        text((193, 462), "ACCEPTED", 14, "#60728e", True, "mm")
+
+        problem_font = self._font(35, True)
+        text(
+            (310, 385),
+            fit(problem_name or problem_id, problem_font, 520),
+            35,
+            "#1a2940",
             True,
         )
-        subtitle_parts = []
-        if str(item.get("tags") or "").strip():
-            subtitle_parts.append(f"标签 {item.get('tags')}")
-        if int(item.get("n_accept") or 0) > 0:
-            subtitle_parts.append(f"全站第 {item.get('n_accept')} 人通过")
-        subtitle = " · ".join(subtitle_parts) or "这道题已经被成功提交，继续保持节奏吧"
-        text((300, 468), fit(subtitle, self._font(21), 530), 21, "#a6a8c8", False)
-        x = 300
-        x = chip(
-            x,
-            505,
-            f"难度 {item.get('difficulty', '暂未标注')}",
-            "#a44786",
-            "#ef82c8",
-            "#251b3d",
+        text((312, 436), "已成功通过", 18, "#18794e", True)
+        tags = str(item.get("tags") or "").strip()
+        if tags:
+            text(
+                (312, 470),
+                fit(f"算法标签 · {tags}", self._font(17), 520),
+                17,
+                "#60728e",
+            )
+
+        n_accept = int(item.get("n_accept") or 0)
+        badge_fill = "#fbf7e9" if n_accept == 1 else "#eef4fc"
+        badge_border = "#e8d9a9" if n_accept == 1 else "#d6e2f2"
+        draw.rounded_rectangle(
+            (872, 365, 1090, 493),
+            radius=18,
+            fill=badge_fill,
+            outline=badge_border,
+            width=2,
         )
-        x = chip(
-            x,
-            505,
-            str(item.get("language", "未知语言")),
-            "#4e56a1",
-            "#aaa8ff",
-            "#1a2144",
+        badge_label = "全站首位通过" if n_accept == 1 else "全站通过顺序"
+        text((981, 391), badge_label, 16, "#927018" if n_accept == 1 else "#526b8e", True, "mm")
+        number_text = f"#{n_accept}" if n_accept > 0 else "—"
+        number_color = "#b1881f" if n_accept == 1 else "#2a5caa"
+        text((981, 445), number_text, 40, number_color, True, "mm")
+        if n_accept > 1:
+            text((981, 475), "位解出", 14, "#60728e", False, "mm")
+
+        # Keep the useful submission details in a single, aligned row.
+        x = 310
+        metadata = (
+            (f"难度 · {item.get('difficulty', '暂未标注')}", "#e1e9f5", "#526b8e", "#f1f5fb"),
+            (str(item.get("language", "未知语言")), "#d6e2f2", "#2a5caa", "#eef4fc"),
         )
+        for label, border, color, fill in metadata:
+            x = chip(x, 503, label, border, color, fill, 870)
         if str(item.get("time_ms") or ""):
             x = chip(
-                x,
-                505,
-                f"{item.get('time_ms')} ms",
-                "#b3822f",
-                "#e6c069",
-                "#2b2416",
+                x, 503, f"{item.get('time_ms')} ms", "#e8d9a9", "#927018", "#fbf7e9", 870
             )
-        chip(
-            x,
-            505,
-            f"{str(item.get('submitted_at', '')).split(' ', 1)[-1][:5]} 提交",
-            "#238d74",
-            "#57e8b0",
-            "#102e2c",
-        )
-
-        # Terminal decoration on the right.
-        terminal = (848, 395, 1087, 522)
-        draw.rounded_rectangle(
-            terminal, radius=15, fill="#151c31", outline="#394276", width=2
-        )
-        draw.line((848, 431, 1087, 431), fill="#30385e", width=2)
-        for index, color in enumerate(("#f05f6f", "#e2c554", "#42d89b")):
-            draw.ellipse((869 + index * 22, 407, 881 + index * 22, 419), fill=color)
-        text((871, 447), "Accepted!", 21, "#43efb4", False)
-        text((871, 479), "// Keep going", 17, "#6e7399", False)
-        text((871, 502), "// AC one more!", 17, "#6e7399", False)
-        draw.rectangle((1015, 476, 1056, 490), fill="#43efb4")
-        draw.polygon(
-            [(1015, 490), (1056, 490), (1047, 516), (1024, 516)], fill="#43efb4"
-        )
-        draw.rectangle((1029, 516, 1043, 522), fill="#43efb4")
+        submitted_at = str(item.get("submitted_at", "")).split(" ", 1)[-1][:5]
+        if submitted_at:
+            chip(
+                x, 503, f"{submitted_at} 提交", "#dce8e0", "#47785a", "#f0f7f2", 870
+            )
 
         # Footer.
-        draw.line((70, 582, 1130, 582), fill="#2d355d", width=2)
-        text((82, 598), "↗", 30, "#8c77ff", True)
-        text((132, 603), "查看题目", 23, "#eef0ff", True)
-        draw.line((274, 592, 274, 628), fill="#555b88", width=2)
+        draw.line((76, 574, 1124, 574), fill="#e2e9f2", width=2)
+        draw.ellipse((92, 598, 122, 628), fill="#eaf1fb")
+        draw.line((100, 613, 113, 613), fill="#2a5caa", width=2)
+        draw.line((109, 608, 114, 613), fill="#2a5caa", width=2)
+        draw.line((109, 618, 114, 613), fill="#2a5caa", width=2)
+        text((136, 600), "查看题目", 19, "#1a2940", True)
         link = str(item.get("problem_url", "")).replace("https://", "")
-        text((308, 603), fit(link, self._font(22), 550), 22, "#9b8bff", False)
-        text((82, 625), "当天自动播报  ·  d&f算法网", 16, "#777da9", False)
-        text((960, 603), "CODE  /  THINK  /  SOLVE", 14, "#555b82", True)
-        text((1008, 625), "A BRIGHTER YOU", 14, "#555b82", True)
+        text((252, 601), fit(link, self._font(17), 645), 17, "#2a5caa", False)
+        text((910, 600), "d&f算法网", 17, "#60728e", True)
+        text((910, 623), "练算法，继续前进", 14, "#8998ae")
 
         path = output_dir / "ac_card.png"
         image.convert("RGB").save(path, format="PNG", optimize=True)
