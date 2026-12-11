@@ -1,0 +1,72 @@
+{% import "dfacm/wellbeing_entry.html" as wellbeing with context %}
+{% set is_member = handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
+{% set catalog = dfacmCatalog %}
+{% set filters = dfacmCatalogState.filters or { category: '', view: 'all' } %}
+{% include "dfacm/training_index_styles.html" %}
+<div class="dfacm-training-simple" data-dfacm-training="compact-v1">
+  <header class="dfacm-training-simple__heading">
+    <h1>{{ _('训练') }}</h1>
+    <div class="dfacm-training-simple__actions">
+      {% if handler.user.hasPerm(perm.PERM_CREATE_TRAINING) %}<a class="dfacm-training-simple__create" href="{{ url('training_create') }}">{{ _('新建训练') }}</a>{% endif %}
+      {% if is_member %}<a class="button primary" href="{{ url('swpu_workbench') }}">{{ _('继续训练') }} <span aria-hidden="true">→</span></a>{% endif %}
+    </div>
+  </header>
+  <p class="dfacm-training-simple__lead">{{ _('先看先修与目标，选一条适合当前基础的路线；进入后可以先做一个短练习。') }}</p>
+  <section class="section dfacm-training-simple__plans" aria-label="{{ _('训练目录') }}">
+    {# This marker also stops the older bundled catalog from mounting a second UI. #}
+    <div class="dfacm-catalog-tools dfacm-training-simple__tools">
+      {% if catalog %}
+      <nav class="dfacm-training-simple__tabs" aria-label="{{ _('训练状态') }}">
+        {% for view in catalog.views %}<a href="{{ view.url }}"{% if view.value == filters.view %} aria-current="page"{% endif %}>{{ _('全部') if view.value == 'all' else _(view.label) }} <span>{{ view.count }}</span></a>{% endfor %}
+      </nav>
+      {% else %}<h2 class="dfacm-training-simple__label">{{ _('训练目录') }}</h2>{% endif %}
+      <form method="get" action="{{ url('training_main') }}" class="dfacm-training-simple__search" name="filter-form">
+        {% for key, value in dfacmCatalogState.extras %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+        {% if is_member %}<input type="hidden" name="view" value="{{ filters.view }}">{% endif %}
+        <label class="dfacm-sr-only" for="dfacm-training-category">{{ _('训练方向') }}</label>
+        <select id="dfacm-training-category" name="category" aria-label="{{ _('训练方向') }}">
+          <option value="">{{ _('全部方向') }}</option>
+          {% if catalog %}{% for category in catalog.categories %}<option value="{{ category.value }}"{% if category.value == filters.category %} selected{% endif %}>{{ category.label }}</option>{% endfor %}
+          {% elif filters.category %}<option value="{{ filters.category }}" selected>{{ filters.category }}</option>{% endif %}
+        </select>
+        <label class="dfacm-sr-only" for="dfacm-training-search">{{ _('搜索训练') }}</label>
+        <input id="dfacm-training-search" type="search" class="textbox" name="q" value="{{ q }}" placeholder="{{ _('搜索训练') }}">
+        <button type="submit" class="button">{{ _('搜索') }}</button>
+      </form>
+    </div>
+    {% if catalog and (q or filters.category or filters.view != 'all') %}
+    <div class="dfacm-training-simple__result"><span>{{ _('找到 {0} 条训练').format(catalog.total) }}</span><a href="{{ catalog.resetUrl }}">{{ _('清除筛选') }}</a></div>
+    {% endif %}
+    {% if tdocs.length %}
+    <ol class="dfacm-training-simple__list">
+      {% for tdoc in tdocs %}
+      {% set status = tsdict[tdoc.docId] or {} %}
+      {% set total = model.training.getPids(tdoc.dag)|length %}
+      {% set progress = 100 if status.done else Math.min(100, Math.max(0, 100 * status.donePids|length / Math.max(1, total)))|round|int %}
+      {% set advice = catalog.items[loop.index0].onboarding if catalog else none %}
+      <li class="dfacm-training-row">
+        <div class="dfacm-training-row__content">
+          {% if advice %}<span class="dfacm-training-row__route">{{ advice.label }}</span>{% endif %}
+          <h2><a href="{{ url('training_detail', tid=tdoc.docId) }}" data-emoji-enabled>{{ tdoc.title }}</a></h2>
+          {% if advice %}
+          <dl class="dfacm-training-row__guidance">
+            <div><dt>{{ _('先修') }}</dt><dd>{{ advice.prerequisite }}</dd></div>
+            <div><dt>{{ _('目标') }}</dt><dd>{{ advice.goal }}</dd></div>
+          </dl>
+          {% endif %}
+          <p class="dfacm-training-row__meta">{{ _('{0} 小节').format(tdoc.dag|length) }}<span aria-hidden="true"> · </span>{{ _('{0} 道题').format(total) }}{% if not advice %}<span aria-hidden="true"> · </span>{{ _('进入后查看章节安排') }}{% endif %}</p>
+        </div>
+        <div class="dfacm-training-row__action">
+          {% if is_member and status.enroll %}<span class="dfacm-training-row__status{% if status.done %} is-complete{% endif %}">{{ _('已完成') if status.done else progress ~ '%' }}</span>{% endif %}
+          <a href="{{ url('training_detail', tid=tdoc.docId) }}" aria-label="{{ tdoc.title }}：{{ _('继续训练') if status.enroll and not status.done else _('查看训练') }}">{{ _('继续') if status.enroll and not status.done else _('查看') }} <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {{ paginator.render(page, tpcount, add_qs=qs) }}
+    {% else %}
+    <div class="dfacm-training-simple__empty">{{ _('没有找到训练，试试调整方向或搜索词。') }}</div>
+    {% endif %}
+  </section>
+  {{ wellbeing.render(url('training_main', query=handler.request.query)) }}
+</div>

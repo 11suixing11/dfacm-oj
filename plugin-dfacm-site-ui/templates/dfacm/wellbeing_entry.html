@@ -1,0 +1,33 @@
+{% macro render(return_path, compact=false) %}
+<style>
+.dfacm-break-entry { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding: 20px 24px; margin-top: 24px; border: 1px solid var(--df-glass-edge, var(--df-line)); border-radius: 20px; background: var(--df-glass-reading, var(--df-surface)); color: var(--df-text); }
+.dfacm-break-entry p { margin: 4px 0 0; color: var(--df-muted); font-size: 13px; line-height: 1.7; }
+.dfacm-break-entry strong { font-weight: 600; font-size: 14px; }
+.dfacm-break-entry__links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.dfacm-break-entry__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--df-link); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.dfacm-break-entry--compact { display: block; padding: 18px; margin-block: 16px; }
+.dfacm-break-entry--compact .dfacm-break-entry__links { margin-top: 8px; }
+@media (max-width: 600px) { .dfacm-break-entry { padding: 16px; } }
+</style>
+<aside class="dfacm-break-entry{% if compact %} dfacm-break-entry--compact{% endif %}" aria-label="休息与自我了解">
+  <div><strong>{{ _('需要换个节奏？') }}</strong><p>{{ _('把题目放一会儿，听听风，或者多了解此刻的自己。') }}</p></div>
+  <div class="dfacm-break-entry__links">
+    <a data-wellbeing-entry href="{{ url('dfacm_wellbeing', query={ returnTo: return_path }) }}">{{ _('去休息一会儿') }} <span aria-hidden="true">↗</span></a>
+    <a data-wellbeing-entry href="{{ url('dfacm_wellbeing', query={ returnTo: return_path }) }}#questionnaires">{{ _('了解自己') }} <span aria-hidden="true">↗</span></a>
+  </div>
+</aside>
+<script>
+(() => {
+  if (document.documentElement.dataset.dfacmBreakLinks) return;
+  document.documentElement.dataset.dfacmBreakLinks = 'true';
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[data-wellbeing-entry]');
+    if (!link) return;
+    const destination = new URL(link.href, location.origin);
+    if (destination.origin !== location.origin) return;
+    destination.searchParams.set('returnTo', location.pathname + location.search + location.hash);
+    link.href = destination.pathname + destination.search + destination.hash;
+  });
+})();
+</script>
+{% endmacro %}

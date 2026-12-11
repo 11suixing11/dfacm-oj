@@ -1,0 +1,8 @@
+{
+  "name": "dfacm-wellbeing",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "description": "Contestant self-care tools for Hydro, with browser-local reflections",
+  "license": "MIT"
+}

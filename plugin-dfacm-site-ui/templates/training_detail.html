@@ -1,0 +1,190 @@
+{% import "dfacm/wellbeing_entry.html" as wellbeing with context %}
+{% extends "layout/basic.html" %}
+{% block content %}
+{% include "dfacm/training_start_styles.html" %}
+{% set next_node = none %}
+{% if tsdoc.enroll and not tsdoc.done %}
+  {% for node in tdoc.dag %}
+    {% if not next_node and nsdict[node._id].isProgress and not nsdict[node._id].isInvalid and not nsdict[node._id].isDone %}{% set next_node = node %}{% endif %}
+  {% endfor %}
+  {% if not next_node %}
+    {% for node in tdoc.dag %}
+      {% if not next_node and nsdict[node._id].isOpen and not nsdict[node._id].isInvalid and not nsdict[node._id].isDone %}{% set next_node = node %}{% endif %}
+    {% endfor %}
+  {% endif %}
+{% endif %}
+<header class="row dfacm-breadcrumb">
+  <div class="columns">
+    <nav aria-label="{{ _('面包屑') }}">
+      <ol class="dfacm-breadcrumb__list">
+        <li class="dfacm-breadcrumb__item"><a href="{{ url('training_main') }}">{{ _('训练') }}</a></li>
+        <li class="dfacm-breadcrumb__sep" aria-hidden="true">/</li>
+        <li class="dfacm-breadcrumb__item"><span aria-current="page">{{ _('路线详情') }}</span></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+<div class="row training-detail" data-sticky-parent>
+  {%- if Object.keys(udict).length -%}
+  <div class="medium-2 columns mobile--hide">
+    <div data-sticky="large"><div class="section side">
+      <ol class="menu">
+        <li class="menu__item nojs--hide">
+          <form method="get" id="searchForm">
+            <select name="group" class="select"{% if not groups.length %} style="display:none"{% endif %}>
+              <option value="all" selected>{{ _('All') }}</option>
+              {% for group in groups %}
+                <option value="{{ group.uids.join(',') }}">{{ group.name }}</option>
+              {% endfor %}
+            </select>
+            <input name="uid" type="text" class="search__input textbox" placeholder="{{ _('Select User') }}">
+          </form>
+        </li>
+        <ul class="enroll_user_menu">
+        {%- for uid, udoc in udict -%}
+        <li class="menu__item enroll_user_menu_item" data-uid="{{ uid }}" data-uname="{{ udoc.uname }}" {% if handler.user.hasPerm(perm.PERM_VIEW_USER_PRIVATE_INFO) and udoc.displayName %}data-displayname="{{ udoc.displayName }}"{% endif %}>
+          <a href="./{{ tdoc._id }}?uid={{ uid }}" class="menu__link{% if (handler.request.query.uid or handler.user._id) == uid %} active{% endif %}">
+            <span class="user-profile-link">
+              <img class="small user-profile-avatar v-center" loading="lazy" src="{{ avatarUrl(udoc.avatar|default('')) }}" width="20" height="20">
+              <span class="user-profile-name">
+                {% if handler.user.hasPerm(perm.PERM_VIEW_USER_PRIVATE_INFO) and udoc.displayName and udoc.displayName != udoc.uname %}
+                  {{ udoc.displayName }} ({{ udoc.uname }})
+                {% else %}
+                  {{ udoc.uname }}
+                {% endif %}
+              </span>
+            </span>
+          </a>
+        </li>
+        {%- endfor -%}
+        </ul>
+      </ol>
+    </div></div>
+  </div>
+  <div class="medium-7 columns">
+  {%- else -%}
+  <div class="medium-9 columns">
+  {%- endif -%}
+    <section class="section training-detail__overview" aria-labelledby="training-title">
+      <div class="section__body">
+        <div class="training-detail__heading">
+          <div>
+            <span class="training-detail__eyebrow">{{ _('训练路线') }}</span>
+            <h1 id="training-title" class="training-detail__title">{{ tdoc.title }}</h1>
+          </div>
+          {% if not handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
+            <a class="button primary training-detail__action" href="{{ url('user_login') }}">{{ _('登录后加入训练') }} <span aria-hidden="true">→</span></a>
+          {% elif not tsdoc.enroll %}
+            <form action="" method="POST" class="training-detail__enroll">
+              <input type="hidden" name="operation" value="enroll">
+              <button class="button primary training-detail__action" type="submit">{{ _('Enroll Training') }} <span aria-hidden="true">→</span></button>
+            </form>
+          {% else %}
+            <div class="training-detail__next">
+              <span class="training-detail__state{% if tsdoc.done %} training-detail__state--done{% endif %}">{{ _('Completed' if tsdoc.done else 'In Progress') }}</span>
+              {% if next_node %}<a class="button primary training-detail__action" href="#node-{{ next_node._id }}">{{ _('继续练习') }} <span aria-hidden="true">→</span></a>
+              {% elif tsdoc.done %}<a class="button training-detail__action" href="#training-chapters">{{ _('回顾章节') }} <span aria-hidden="true">↓</span></a>{% endif %}
+            </div>
+          {% endif %}
+        </div>
+        {% if dfacmTrainingStart %}<p class="training-detail__intro">{{ dfacmTrainingStart.summary }}</p>
+        {% elif tdoc.content %}<p class="training-detail__intro">{{ tdoc.content }}</p>{% endif %}
+        <dl class="training-detail__stats">
+          <div><dt>{{ _('章节') }}</dt><dd>{{ tdoc.dag|length }}</dd></div>
+          <div><dt>{{ _('Problem') }}</dt><dd>{{ pids|length }}</dd></div>
+          <div><dt>{{ _('Enrollees') }}</dt><dd>{{ tdoc.attend|default(0) }}</dd></div>
+        </dl>
+        {% if tsdoc.enroll %}
+          {% set training_progress = 100 if tsdoc.done else Math.min(100, Math.max(0, 100 * tsdoc.donePids|length / Math.max(1, pids|length)))|round|int %}
+          <div class="training-detail__progress">
+            <div><span>{{ _('Progress') }}</span><span>{{ tsdoc.donePids|length }} / {{ pids|length }} <strong>{{ training_progress }}%</strong></span></div>
+            <progress max="100" value="{{ training_progress }}" aria-label="{{ _('Progress') }}">{{ training_progress }}%</progress>
+          </div>
+        {% endif %}
+      </div>
+      {% if dfacmTrainingStart %}{% include "dfacm/training_start.html" %}{% endif %}
+      <div class="section__body typo richmedia training-detail__description">
+        {% if not handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
+          <p class="training-detail__notice">{{ _('登录后可以加入训练并保存完成进度。') }}</p>
+        {% elif not tsdoc.enroll %}
+          <p class="training-detail__notice">{{ _('page.training_detail.invalid_when_not_enrolled') }}</p>
+        {% endif %}
+        {% if missing.length %}
+          <blockquote class="warn">
+            <p>{{ _('Some problems in the training are missing or you do not have permission to view them.') }}</p>
+            <p>{{ missing|join(', ') }}</p>
+          </blockquote>
+        {% endif %}
+        {% if dfacmTrainingStart and tdoc.description %}
+          <details class="dfacm-training-description">
+            <summary>{{ _('完整路线说明与来源') }}</summary>
+            <div class="dfacm-training-description__body">{{ tdoc.description|markdown|safe }}</div>
+          </details>
+        {% else %}{{ tdoc.description|default('')|markdown|safe }}{% endif %}
+      </div>
+    </section>
+    {% include "dfacm/training_ranking.html" %}
+    <section class="section training-detail__chapters" aria-labelledby="training-chapters">
+      <div class="section__header training-detail__chapters-heading">
+        <h2 id="training-chapters" class="section__title">{{ _('训练章节') }}</h2>
+        <span>{{ tdoc.dag|length }} {{ _('章节') }} · {{ pids|length }} {{ _('题目') }}</span>
+      </div>
+      {% include "partials/training_detail.html" %}
+    </section>
+  </div>
+  <div class="medium-3 columns" data-sticky="large">
+    <div class="section side">
+      <div>
+        <ol class="menu">
+        {% if not tsdoc['enroll'] and handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
+          <li class="menu__item">
+            <form action="" method="POST">
+              <input type="hidden" name="operation" value="enroll">
+              <button class="menu__link" type="submit">
+                <span class="icon icon-add"></span> {{ _('Enroll Training') }}
+              </button>
+            </form>
+          </li>
+        {% endif %}
+        {% if dfacmTrainingRanking %}
+          <li class="menu__item"><a class="menu__link" href="#training-ranking">
+            <span class="icon icon-ranking"></span> {{ _('训练排名') }}
+          </a></li>
+        {% endif %}
+        {% if handler.user.own(tdoc) or handler.user.hasPerm(perm.PERM_EDIT_TRAINING) %}
+          <li class="menu__item"><a class="menu__link" href="{{ url('training_edit', tid=tdoc.docId) }}">
+            <span class="icon icon-edit"></span>  {{ _('Edit') }}
+          </a></li>
+          <li class="menu__item"><a class="menu__link" href="{{ url('training_files', tid=tdoc.docId) }}">
+            <span class="icon icon-file"></span> {{ _('Files') }}
+          </a></li>
+        {% endif %}
+          <li class="menu__item"><a class="menu__link" href="{{ url('wiki_help', anchor='training') }}">
+            <span class="icon icon-help"></span> {{ _('Help') }}
+          </a></li>
+          <li class="menu__seperator"></li>
+        </ol>
+      </div>
+      <div class="section__body typo">
+        <dl class="large horizontal">
+        {% if handler.user.hasPriv(PRIV.PRIV_USER_PROFILE) %}
+          <dt>{{ _('Status') }}</dt><dd>{% if tsdoc['enroll'] %}{{ _('Completed' if tsdoc['done'] else 'In Progress') }}{% else %}{{ _('Not Enrolled') }}{% endif %}</dd>
+        {% endif %}
+          {% if tsdoc['enroll'] %}
+          <dt>{{ _('Progress') }}</dt><dd>{{ _('Completed') }} {{ training_progress }}%</dd>
+          {% endif %}
+          <dt>{{ _('Enrollees') }}</dt><dd>{{ tdoc.attend|default(0) }}</dd>
+          <dt>{{ _('Created By') }}</dt>
+          <dd>{{ user.render_inline(udoc, badge=false) }}</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="section side">
+      <ol class="menu">
+        {{ sidemenu.render_item('list', 'training_detail', {tid:tdoc._id}, label='tasks_list', menu_item='training_detail') }}
+      </ol>
+    </div>
+    {{ wellbeing.render(url('training_detail', tid=tdoc.docId), true) }}
+  </div>
+</div>
+{% endblock %}
