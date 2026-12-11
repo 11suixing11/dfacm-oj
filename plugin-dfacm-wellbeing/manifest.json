@@ -22,16 +22,6 @@
       "sha256": "fe866f3b0cc68b19f9f60ea982dcd5f147993b44eda6a2c6e201590886117fe4"
     },
     {
-      "file": "public/ab-personality-BIYWMMNS.js",
-      "bytes": 9792,
-      "sha256": "ba7e63e03b64e2cb9da00866716c8079362171ffefba3b753cf625b340f7b166"
-    },
-    {
-      "file": "public/anger-management-OSD2UBWA.js",
-      "bytes": 14167,
-      "sha256": "0272f79a54de1277c0392e52147f26567d109fca96822f9335db070d9d0e3012"
-    },
-    {
       "file": "public/animal-personality-AG6IO2P2.js",
       "bytes": 4496,
       "sha256": "dc84d31348b349884333546453902954ded08f64d4508e48cdd54e00146cb369"
@@ -42,39 +32,14 @@
       "sha256": "9eed897495a66b72252d4fe164af27026ca2a83f5f1fa88ae2bb203df70b71d3"
     },
     {
-      "file": "public/anxiety-LIKAWMQR.js",
-      "bytes": 14221,
-      "sha256": "ec8cc8d1a9fe4ac55cc20495d95bd96ec9742b3c24551c2c3bf8cbc51e82ccd6"
-    },
-    {
-      "file": "public/attachment-healing-WSSART4M.js",
-      "bytes": 16976,
-      "sha256": "6da8142be9a0e64737ce12f259d9f6d72ef1b3bb7bbcd51fff4730df2c2a3b1a"
-    },
-    {
-      "file": "public/attachment-healing-advanced-ALEVGEHY.js",
-      "bytes": 18055,
-      "sha256": "b4e22cd82163e309c4ed99b57adae66a808726ad563a6319fc63548a77d1bc3e"
-    },
-    {
-      "file": "public/attachment-patterns-LQASW6OS.js",
-      "bytes": 17928,
-      "sha256": "1bbaf7041d3f5a1f594fa160650e941beb23ed2a15bba27af046697f17484266"
-    },
-    {
-      "file": "public/attachment-style-OTVQJFUL.js",
-      "bytes": 10945,
-      "sha256": "662e0613def30443a99acb1076d7a88b783af21c7289cb5219250f0fe3dbed85"
-    },
-    {
       "file": "public/attachment-style-QPJ6IURD.js",
       "bytes": 85,
       "sha256": "02eca541a18f59f3c022d228d03e845429bff620a71dbdf61de7f05042d8a24b"
     },
     {
-      "file": "public/big-five-3J7UGRG7.js",
-      "bytes": 4914,
-      "sha256": "0c924bf19488f1b9cf5ebb067d222427b6c59cb76e085046b3ca2c502b7d013d"
+      "file": "public/attachment-style-VWCOJBEV.js",
+      "bytes": 10945,
+      "sha256": "1fb642e1fa3bc9a46a3ff8a048f5291f8c0b89857d7fe1976150559496976efd"
     },
     {
       "file": "public/big-five-DDBEJUFA.js",
@@ -82,24 +47,9 @@
       "sha256": "7dd3ff3b6a0f4112629320883fb96c92b0654e52cb1312cd38573e3510e280e0"
     },
     {
-      "file": "public/big-five-aspects-JSP726LO.js",
-      "bytes": 8175,
-      "sha256": "d0fb6a01869fce6412117d7bdc662f1da54313f656d58f35061c97492134ef92"
-    },
-    {
-      "file": "public/bodily-AXHCXJ5E.js",
-      "bytes": 7872,
-      "sha256": "fb13ad510c33317f44ffca3330aad0d812c58fecab87703e08c481a3c75a67c9"
-    },
-    {
-      "file": "public/body-image-VAC5CUWP.js",
-      "bytes": 14779,
-      "sha256": "3d1092414917da0bb95fb0eb4b5d0d6bc412491ac6938b4eadd31d67c3547492"
-    },
-    {
-      "file": "public/book-personality-URO2K25L.js",
-      "bytes": 8127,
-      "sha256": "580fd1287e6ab022daa1e3c47706a18934744f78ffe29616d4163cd8dd6f5c95"
+      "file": "public/big-five-IZXSDSEE.js",
+      "bytes": 4914,
+      "sha256": "6d102aa50c14d9a343cdceb0948fb2ae3ac0c5191362a9c98aa1b5a981d3b488"
     },
     {
       "file": "public/boundaries-KACVT5XS.js",
@@ -107,44 +57,9 @@
       "sha256": "85fcff4a735a4a706a2831fca18809a3b4f7e4eabc12cdb0ac9dc5fd0c8eb2bd"
     },
     {
-      "file": "public/boundaries-UKVLDMLI.js",
+      "file": "public/boundaries-KZFX5ZH3.js",
       "bytes": 4764,
-      "sha256": "b78addd64912a0205ca1a79e34310337bfbd51e1bcf12f57ed86405eb4c188ec"
-    },
-    {
-      "file": "public/boundary-setting-4E6LKSVO.js",
-      "bytes": 11196,
-      "sha256": "b19d3aee15456d7c7100a01b7bee7dd922f7ddd2002b8259cb186ff4e27ddb4a"
-    },
-    {
-      "file": "public/burnout-XBZTS6BR.js",
-      "bytes": 9329,
-      "sha256": "09b2012071b60c73395f8ec9d19e10cd94c1551fb1ea3f8efe416105b1d41b34"
-    },
-    {
-      "file": "public/career-adaptability-T7DRB345.js",
-      "bytes": 13897,
-      "sha256": "d5ada82c6c754d5c155e72b53b8532d91deee9d039cebbf9cc2c4c6bedbc5954"
-    },
-    {
-      "file": "public/career-anchor-VJZBI7NH.js",
-      "bytes": 10251,
-      "sha256": "ffa9217881a070b60021f931271394c27b2f0f2030128a42eb975de76c03fc6e"
-    },
-    {
-      "file": "public/career-compass-6A7TUCOJ.js",
-      "bytes": 15058,
-      "sha256": "79e2b6ed9b528c11057149d364bb707bdfbc0ac67ad0c71b60eab58e24c33236"
-    },
-    {
-      "file": "public/career-identity-FAAORQDV.js",
-      "bytes": 15355,
-      "sha256": "cb1ddcc8517374324fe9a3efbffbb3cf33b449687815d8431629fd0eecc68351"
-    },
-    {
-      "file": "public/career-satisfaction-AJAH5ZW4.js",
-      "bytes": 13715,
-      "sha256": "e73c6bc3c6ad1cfa0d400144f64f4a23b6f994231fcbaa57b8e170df0f3ba172"
+      "sha256": "8ba16d247e926cdbe408e1c42ca5cdeb1b6994a955904ec2759bb5b20a8590b0"
     },
     {
       "file": "public/career-values-FEASKFE5.js",
@@ -155,16 +70,6 @@
       "file": "public/career-values-GRBYBGQG.js",
       "bytes": 4379,
       "sha256": "d936992b8bf5b95f8121f00408946f8f0dbf39db248128390c99a42a292a9d69"
-    },
-    {
-      "file": "public/character-strengths-RMSLGPPK.js",
-      "bytes": 9932,
-      "sha256": "95ddbfd34333b3795d699288790203775cfaca518e000b50f352db0ae8d1fd5c"
-    },
-    {
-      "file": "public/charisma-FGT73RJ6.js",
-      "bytes": 8179,
-      "sha256": "72a7243bb45938c2fc2618fb9eba5e322611c0b80c4be1ccdf87f4b2cf2f8da0"
     },
     {
       "file": "public/chunk-3ICFYFE4.js",
@@ -272,26 +177,6 @@
       "sha256": "4f0ce5ee519f49dbe9039314204c02889b877fd28d69d5667d60fbe302435d74"
     },
     {
-      "file": "public/coffee-personality-LRXXQL7X.js",
-      "bytes": 8041,
-      "sha256": "bb7b669c5ca1dcaaccf494d708bc75e1da2a13eccc8c0a7c5fd0dd2759121a84"
-    },
-    {
-      "file": "public/cognitive-style-2LCK2RWE.js",
-      "bytes": 14873,
-      "sha256": "895621e8b3d1159222458433be4a57b3fa9f978a7be40ed4eb3d9992a1788c58"
-    },
-    {
-      "file": "public/color-personality-F4YKPSIM.js",
-      "bytes": 7967,
-      "sha256": "3395c8468851f58cd3c77d5aa5915ba2a70b8d49ca5fecb6cf7e0a7ef5129c26"
-    },
-    {
-      "file": "public/communication-pattern-VDK7VO2U.js",
-      "bytes": 14091,
-      "sha256": "e360cd6f77d868d2f900cee5aa61c0a31282379865cf88f6c954c23fe199ef9d"
-    },
-    {
       "file": "public/communication-style-UJSI423F.js",
       "bytes": 85,
       "sha256": "e23867545dd02897e1174df92990925284c7b09b145fc269649bd3cfd9da3f74"
@@ -312,106 +197,6 @@
       "sha256": "6cfc88b4285977b9506d834dfe21ccc5d7b24b1c89b395b30f0b72e424291898"
     },
     {
-      "file": "public/conflict-style-NRCLFAO7.js",
-      "bytes": 12548,
-      "sha256": "d3e8182a3ed00931df39f934c1012ef84aa3b3402899b4641f969acea5b03967"
-    },
-    {
-      "file": "public/consumer-values-IHMO7YOO.js",
-      "bytes": 8582,
-      "sha256": "3ed1df9c72b6f86ba9e35aab29e20f8a1a71636b22d80bc04b147fdfac0eed5d"
-    },
-    {
-      "file": "public/creative-thinking-KKL52QJ5.js",
-      "bytes": 11142,
-      "sha256": "0d6cdab71b25cb20515acd9b432b1dcc03dd72be991eedf5a227f9fb4ec434ba"
-    },
-    {
-      "file": "public/creativity-TFT4ZMAV.js",
-      "bytes": 14568,
-      "sha256": "9fb0c426cffcb96764373835af9a3ec83f0f71747163bf894b7f68c9d04c7ed5"
-    },
-    {
-      "file": "public/creativity-block-WSYJFJZA.js",
-      "bytes": 13738,
-      "sha256": "1aa8081fe72e5377f707413bda0fab6ce1b0d736634d248e57926ffdfe029573"
-    },
-    {
-      "file": "public/creativity-manifestation-H62TXJJW.js",
-      "bytes": 14948,
-      "sha256": "c36f66655a67fc36c740d1bd432a9b745e9a533a69f960349a56cf22a8197c7f"
-    },
-    {
-      "file": "public/creativity-style-BZMDGEGO.js",
-      "bytes": 14453,
-      "sha256": "b7624804246bb400b891254578d85c92fce37aa4376c41b5f7da586b39660858"
-    },
-    {
-      "file": "public/critical-thinking-OBPTWO7F.js",
-      "bytes": 8193,
-      "sha256": "4f0289bd3ffd468bb4d1c960fc7fd107f7a66145dba124eed131b8e2e8dcc535"
-    },
-    {
-      "file": "public/dark-triad-EMG2Z3JG.js",
-      "bytes": 12708,
-      "sha256": "a7294aad7fc2756fc21555fa804f6a8858d147a19058073314d6c5315fbee40b"
-    },
-    {
-      "file": "public/death-anxiety-PRJHQ2XR.js",
-      "bytes": 8388,
-      "sha256": "cb8d9746086616fa80342f98040d1cfa7f6942f313159cbc6e02369856d9c8ba"
-    },
-    {
-      "file": "public/decision-fatigue-3FF6DFVT.js",
-      "bytes": 12052,
-      "sha256": "3308880dcd24e3f3bca364c0be27e694e130716be2b6c35c9914aca87570bd94"
-    },
-    {
-      "file": "public/decision-style-BCWYZLMS.js",
-      "bytes": 8912,
-      "sha256": "3e7bea66da9afcd7ed075ecd44333b5247980fc1ad666c730931d356a721c8d0"
-    },
-    {
-      "file": "public/dependency-ZTK2BDFD.js",
-      "bytes": 8331,
-      "sha256": "a48a2928fd2f013c8764ce40428cde8a7666a8a4694abc6e9fb9142532e2dc29"
-    },
-    {
-      "file": "public/depression-TL3PLQDG.js",
-      "bytes": 14025,
-      "sha256": "dd52c53a2d30c28126c1df26a49d47c8b4382e71b75d938dd32c23aeb637ebff"
-    },
-    {
-      "file": "public/diet-attitude-CJH4EC3J.js",
-      "bytes": 8410,
-      "sha256": "1319cc26cbf2888d9707f0d9703e229aecd90f051494a7d4da32dbcacb147419"
-    },
-    {
-      "file": "public/digital-detox-QJ5NCSDS.js",
-      "bytes": 10994,
-      "sha256": "8ba4c19e6efd4eae2984340a8ea75473f05a5c41261b425545457af68ecc02b4"
-    },
-    {
-      "file": "public/digital-detox-advanced-RKDERTZG.js",
-      "bytes": 14933,
-      "sha256": "443c602ae95a5e0aade6e5601bb335ffcf6e9fb1bf1375412ecefc81383a9656"
-    },
-    {
-      "file": "public/digital-wellness-URVMWUYU.js",
-      "bytes": 8407,
-      "sha256": "7384be761385c3e866e31ff2eb33806517c5748117320b456671b7d499842889"
-    },
-    {
-      "file": "public/disc-O5XWZPWE.js",
-      "bytes": 17615,
-      "sha256": "ace964a15f0e74479aad1b7d672a4c7be74402b668938cd7735f61c471ff0b6b"
-    },
-    {
-      "file": "public/emotion-granularity-EZSZN2VE.js",
-      "bytes": 14537,
-      "sha256": "1068bd10e9f53896638d4f4dc18d66f76a10a6166fceef47bc749f227a5e3729"
-    },
-    {
       "file": "public/emotion-regulation-IXDWRYIE.js",
       "bytes": 85,
       "sha256": "af5132f69d6d45579cda2bee8bc6da4b75a3c4d6a8956e6790a24b69181af549"
@@ -420,46 +205,6 @@
       "file": "public/emotion-regulation-NFM3DNSS.js",
       "bytes": 4062,
       "sha256": "83582c45659069692e4988c42b25b6eb1eeb887b8c6bcb5b130d3f23ff4db04f"
-    },
-    {
-      "file": "public/emotion-regulation-advanced-WE4XUOBX.js",
-      "bytes": 15977,
-      "sha256": "405d131d5f4e84ba82164919dd712d955e1a2ef139c6bdba927bc9bfa4d6dc9d"
-    },
-    {
-      "file": "public/emotional-avoidance-ZUMYL3T3.js",
-      "bytes": 11546,
-      "sha256": "5c4a0117fa73a1863e8b9ea96f5adb2d1254d2069b5e4c4c06a8f7793e59ad8c"
-    },
-    {
-      "file": "public/emotional-contagion-3JDYNOWC.js",
-      "bytes": 8939,
-      "sha256": "9a4a7a5a37b207444e57c47aa95c5a4518116c1d87ba3a08dec1150e763772d1"
-    },
-    {
-      "file": "public/emotional-depth-PO6DF7KW.js",
-      "bytes": 13765,
-      "sha256": "0827bab22570f0a5c62698c727f4e25382343dbcc4e3ac21f1c1d47278fcf183"
-    },
-    {
-      "file": "public/emotional-exhaustion-MVEFMDLH.js",
-      "bytes": 8018,
-      "sha256": "b5aaaf422b5fdeae90e8ac70a7da830aa381f0ba590ea98537b5b89c504b02fc"
-    },
-    {
-      "file": "public/emotional-expression-WRUSXUBI.js",
-      "bytes": 15059,
-      "sha256": "b1f12ba8009ae3bd89aa1f5d707600b8d82cc497ee1c4951ed731aadec8b8f22"
-    },
-    {
-      "file": "public/emotional-intelligence-JU5II5PK.js",
-      "bytes": 14722,
-      "sha256": "9484c658cc6fa353b8c176db6001ae3d79c75249d9ea3dd6ffd04f191e011834"
-    },
-    {
-      "file": "public/emotional-intelligence-advanced-JCXP6VU4.js",
-      "bytes": 15438,
-      "sha256": "d84b3046ebc2998005d9d290ad116a978267ced0c6ed8c32b33504bbfff5ca1e"
     },
     {
       "file": "public/emotional-resilience-2HHX2O4N.js",
@@ -472,206 +217,6 @@
       "sha256": "623592d9f1e390c98fc6e85ee1b1245f9412abf68c0bb66926d3311186cd9a4c"
     },
     {
-      "file": "public/emotional-vocabulary-NLL76CHR.js",
-      "bytes": 14980,
-      "sha256": "0ab7c4d31975d2562f3103823af0e7b0f489064e5b6bfb66c67c1a08196af6d8"
-    },
-    {
-      "file": "public/empathy-MQGX4YT7.js",
-      "bytes": 15539,
-      "sha256": "ebc0d1a37c82f3437eff6778820c9ed9d283044bbdc76087817a7277a67a5ec7"
-    },
-    {
-      "file": "public/enneagram-OMZLRDUD.js",
-      "bytes": 20167,
-      "sha256": "2bb88a14b741481150e589a78f304834accd654d827c50e919e1413bd8ca9a99"
-    },
-    {
-      "file": "public/entrepreneurship-H6E7EMHD.js",
-      "bytes": 7994,
-      "sha256": "10a00bb0447bf962217cd22a3ad23f76d51df29b0125165b5bf73c62b545e8fb"
-    },
-    {
-      "file": "public/environmental-SSYDGWJQ.js",
-      "bytes": 7806,
-      "sha256": "6914248d6feae14e522487d314a2008231dd5a307d113e716674ee0f3b8dd5b0"
-    },
-    {
-      "file": "public/eq-G7CYWJQM.js",
-      "bytes": 13788,
-      "sha256": "6a8aa82306ac71a47e6179fb9b20fb0a82e872f70d095d5f176f08148fee1605"
-    },
-    {
-      "file": "public/exercise-motivation-XK6N4Z2A.js",
-      "bytes": 8648,
-      "sha256": "3c2252bfefc5559ed25919674f1202de57d2e7624de67926ab44af0902ff192c"
-    },
-    {
-      "file": "public/existential-anxiety-FEHYWXAQ.js",
-      "bytes": 8520,
-      "sha256": "4b89e9466cd59f4ca1139553fc7a13a5ac20b518f7331c77d7d6c1074ab9ed3d"
-    },
-    {
-      "file": "public/family-relations-4PEB2HNP.js",
-      "bytes": 8388,
-      "sha256": "6ad2836245fea02bef15c6c17cc68382481f84d2da06c5ef0418ffe603154f06"
-    },
-    {
-      "file": "public/financial-personality-SGZOMAN7.js",
-      "bytes": 14457,
-      "sha256": "3be145e05427bca52a853500d1e66b257865c3fb86107c89e5adff66f5cf1ddd"
-    },
-    {
-      "file": "public/first-impression-M67T4MZI.js",
-      "bytes": 8691,
-      "sha256": "5edb27f13b41ad807a55da35d4a6a11c496a4e392f8a3e87e47dacb927a20e24"
-    },
-    {
-      "file": "public/flow-RWMCMOPT.js",
-      "bytes": 12882,
-      "sha256": "885ab71d70410cf308b3154857b326c764c0a9bf4884a45a7b141392492fc00d"
-    },
-    {
-      "file": "public/flow-state-C5S5ZPSL.js",
-      "bytes": 12333,
-      "sha256": "41976f496397f729f4f86a7e3b2df7a16d1104b59d9885817fb221de99c1d8eb"
-    },
-    {
-      "file": "public/focus-capacity-QNIZYCRL.js",
-      "bytes": 12581,
-      "sha256": "22db7948fbd7e696fc801398e9ad11830b7c7288f8053a5729fcbef409491b45"
-    },
-    {
-      "file": "public/food-personality-736XLJJL.js",
-      "bytes": 8388,
-      "sha256": "09a54fad0f50d1b2a47601436a4f626ba45699aabcb89931abf62fa8c20f48b8"
-    },
-    {
-      "file": "public/forgiveness-style-TB2IHA5A.js",
-      "bytes": 14735,
-      "sha256": "2d3c3acebc1d179354a29ef95326b7956084ec70b9f2ca03750e33a1d8a685c8"
-    },
-    {
-      "file": "public/friendship-SP24YNB7.js",
-      "bytes": 8083,
-      "sha256": "429b9d8909ed877029b627a2e25f436b7bfc625940138f9d7604763cdc20756e"
-    },
-    {
-      "file": "public/fun-creativity-EY3EYP3G.js",
-      "bytes": 13376,
-      "sha256": "4730d05f2a4f8780983085ce636ff7a1bf430fe016b8a667a22d6f91a284f339"
-    },
-    {
-      "file": "public/fun-engagement-MJICXFJ6.js",
-      "bytes": 15027,
-      "sha256": "5272f246ddab0efc624533f7db6317b5bbad1c3d622d4813b872b450897bb4b9"
-    },
-    {
-      "file": "public/fun-personality-Q4IR3HL7.js",
-      "bytes": 14784,
-      "sha256": "77f0c889fe3a1ffbdc129776a9f55c7905c03d1b4f5e4fcfae52c128b0ecf73e"
-    },
-    {
-      "file": "public/gratitude-RPMHFYAS.js",
-      "bytes": 12294,
-      "sha256": "fa4ccc02aab5ec3b6111a3b71dcb06ddc6a6d71f515563f4091ab506d14535da"
-    },
-    {
-      "file": "public/gratitude-journal-6HEA4SNR.js",
-      "bytes": 9175,
-      "sha256": "1f105484c3bc8094c3cf58ddfaf88db4409cce17204c6a272ed838a585bf829c"
-    },
-    {
-      "file": "public/grief-processing-3V32TK4H.js",
-      "bytes": 15707,
-      "sha256": "1ba59a3465263190e056f5904dcfe0eeff22272be267e854e955784d893c2b3b"
-    },
-    {
-      "file": "public/happiness-GTBTMNHZ.js",
-      "bytes": 14810,
-      "sha256": "c197c3ad1c28db173a42fd6c12eafc8f4d980cb456accd14fdc4dd7785ed3dc3"
-    },
-    {
-      "file": "public/humor-style-EZYCWVMI.js",
-      "bytes": 8422,
-      "sha256": "f75699c82d314341c8ed9271ba03179c88756f20a70df53cfc455ea3b648211e"
-    },
-    {
-      "file": "public/humor-type-A6FNAECS.js",
-      "bytes": 12680,
-      "sha256": "fcfff2969cde92d6e6f2d3d4a7223cdbb978b685434c4a46413e59ca4b4bdc1d"
-    },
-    {
-      "file": "public/intelligence-application-3PIEU5MT.js",
-      "bytes": 15254,
-      "sha256": "5de295b7fa00ca8338ebf9f75ca6964d993525fc2603dcfbe929c4fa0cab1347"
-    },
-    {
-      "file": "public/intelligence-flexibility-NR72Z3SB.js",
-      "bytes": 14107,
-      "sha256": "4a6367981bb9cff181222e203e5027613345ebe366e8fd3fd750eddba7d2d6a9"
-    },
-    {
-      "file": "public/intelligence-preference-XNCD7HPJ.js",
-      "bytes": 14270,
-      "sha256": "66c98f5cd857e51ce582686464cf3c3abd8f308f7b8c62329afdcc56225e5997"
-    },
-    {
-      "file": "public/interpersonal-attraction-TFZS7LJA.js",
-      "bytes": 8189,
-      "sha256": "c8c92cf438d7d44c1d841409479fef39f930cf6cf36ecf56b53c1ad255fbc3ed"
-    },
-    {
-      "file": "public/interpersonal-intel-ZZJGYWT4.js",
-      "bytes": 8337,
-      "sha256": "02e93f15cb9f0c44ee3a60975e2a33701cd04b1f1dcfc3c02b57b6ee4d4f25b9"
-    },
-    {
-      "file": "public/intimacy-MW7BY7OS.js",
-      "bytes": 8600,
-      "sha256": "bcc6dd3c04236a8cb5012da4ee768f8dd567540887697de1fa7d03a1d76ce3d4"
-    },
-    {
-      "file": "public/intimacy-style-K5AWVXU6.js",
-      "bytes": 14847,
-      "sha256": "21a12384f349bf06d1edd93ee5b74712b1c089c48c20d8f28e1d49a56678a031"
-    },
-    {
-      "file": "public/intrapersonal-4VISY5CT.js",
-      "bytes": 8003,
-      "sha256": "c76ef42e413d19430fbf340608cebb636952862b308a4b2ae655a9b90feac975"
-    },
-    {
-      "file": "public/introversion-UQPZAQ45.js",
-      "bytes": 10576,
-      "sha256": "97a86fe0e97ad7aa35ba0e07bfd6c2ad3284b6b46bd0d06341c550c58885b52a"
-    },
-    {
-      "file": "public/job-satisfaction-VI2V3UKV.js",
-      "bytes": 8268,
-      "sha256": "6b7f8ed85f80cfd34aa45af7806b0e36c0c278f22f7bc66d3e8f726cfbe7d38e"
-    },
-    {
-      "file": "public/leadership-LHFFVKZD.js",
-      "bytes": 8504,
-      "sha256": "2e4b9b4764ec94955006f889a5a0f4e0ff23a0733c2e002f3a239acb0e2eec37"
-    },
-    {
-      "file": "public/leadership-style-LIS5EBVU.js",
-      "bytes": 14428,
-      "sha256": "fbefb99f3ed759ddb2e2a179ab5231004c03db6f8ab91090ce91ea3223525e3b"
-    },
-    {
-      "file": "public/learning-optimizer-5R5WONDQ.js",
-      "bytes": 13395,
-      "sha256": "151dbf4afbe1fe24bf057dbfd0d11d7673e2adbb5aa0e6b5f1809e009fe4363d"
-    },
-    {
-      "file": "public/learning-style-DDLDWXKC.js",
-      "bytes": 8285,
-      "sha256": "fcc114dca20d2a8cfa34ec0a0babae51acb322fd0b88fe79838d1aaaa2e73b1d"
-    },
-    {
       "file": "public/life-satisfaction-ABBWMCBY.js",
       "bytes": 2569,
       "sha256": "1a1fb3a3e135dcd72823d1672feeb2c76063ff16a99dd9fdc45c963dae762733"
@@ -680,11 +225,6 @@
       "file": "public/life-satisfaction-H7SWBY7N.js",
       "bytes": 85,
       "sha256": "8ce7458ef88636382079297c9650974f1d3be4b67da322e15f025ff2175213b9"
-    },
-    {
-      "file": "public/life-stage-HB64KKHJ.js",
-      "bytes": 14890,
-      "sha256": "e7d2e7d4076ff3bb86db69f410c95acb22c24cae349e759d4080e2ede3b0e59d"
     },
     {
       "file": "public/lifestyle-alignment-64KTPCAW.js",
@@ -697,56 +237,6 @@
       "sha256": "8558e96e23dc3c335bea8311f596c1f75e05f26cb94f294499effb4993475a70"
     },
     {
-      "file": "public/lifestyle-harmony-D2BQP2I2.js",
-      "bytes": 14551,
-      "sha256": "dedd205572fb239726a3c55282ff0d5eb9fc78ae39c712ca6d6a2222323be1fb"
-    },
-    {
-      "file": "public/lifestyle-vitality-3HF4FJXL.js",
-      "bytes": 13581,
-      "sha256": "8b0a3776fd5656262612c82769f451003a05dad78af34e74b4ca10dbce178047"
-    },
-    {
-      "file": "public/listening-skills-IPN3EHHL.js",
-      "bytes": 8189,
-      "sha256": "81c971e7eaf75b13df6fd4ee56cc6cf0066a77d7b3fc1b52e2d98dfd950ac2d2"
-    },
-    {
-      "file": "public/locus-control-2E6RN37C.js",
-      "bytes": 10019,
-      "sha256": "f6462c835100951229b1d8a360d2d5679c889a7027d38d365863208b197d71ca"
-    },
-    {
-      "file": "public/logical-reasoning-6VBCE7AN.js",
-      "bytes": 7939,
-      "sha256": "b0636a16646b53b9d8e306597cd13dfef696597897cfb25da73815437f515b26"
-    },
-    {
-      "file": "public/loneliness-WFE3ME6T.js",
-      "bytes": 13707,
-      "sha256": "f512df0b6b12980c531a0feb9399192e9da7282b4992fd52d5d692a08586bc6d"
-    },
-    {
-      "file": "public/love-language-ZVIJB4EK.js",
-      "bytes": 21744,
-      "sha256": "ae1ea11d3d2173856f68efc1690a2c906818832dbe4978af4dd55f2dd3e14d4a"
-    },
-    {
-      "file": "public/love-style-CGP5QKL3.js",
-      "bytes": 13905,
-      "sha256": "4b018503ddb7476d0eef7b27b95cefc59870f131d1a2914d6417b7e3068633bf"
-    },
-    {
-      "file": "public/manipulation-E4FJX3S4.js",
-      "bytes": 8725,
-      "sha256": "e0101094a694c931cf2c286195a6ba60ff6fc0afa225f457d14c20ce277bc9e3"
-    },
-    {
-      "file": "public/mathematical-4622ACCD.js",
-      "bytes": 8702,
-      "sha256": "aeb0ed467375fae9653af9ae0396cdedf71fea1b674fa7eb181afdd96c73ca51"
-    },
-    {
       "file": "public/mbti-25SDZZZU.js",
       "bytes": 85,
       "sha256": "c295965b6f5c1167e2b7772a009c6661d2d520640973557387bcd7befa9e99a9"
@@ -755,121 +245,6 @@
       "file": "public/mbti-GRTTEBWG.js",
       "bytes": 3296,
       "sha256": "cee1ff66efac3bec59871e7a27b78a462f78d7a5195cab4484d0d0bc1028cd4c"
-    },
-    {
-      "file": "public/mental-clarity-M6VNZHYV.js",
-      "bytes": 15324,
-      "sha256": "a926ce98041ef3b1fcab7ad0634bcdf517c05bc6d1f28368c78a3e735e500133"
-    },
-    {
-      "file": "public/mental-load-WWKVFVTE.js",
-      "bytes": 12567,
-      "sha256": "1cddf2143d3d1086620163bfd0cd33e015e44c5b54673310714a15ecb11b7b2a"
-    },
-    {
-      "file": "public/mental-wellness-7WOH4CND.js",
-      "bytes": 15002,
-      "sha256": "86997f723b5d788a7147ae19135a3874526e518b70db94631cb6fd72091b5626"
-    },
-    {
-      "file": "public/mindfulness-6GFGMTZY.js",
-      "bytes": 7920,
-      "sha256": "2faebc05bf2a843d95099d8581845c8fcdcf7b5a0d799668b4aa6d094c4c75e4"
-    },
-    {
-      "file": "public/mindfulness-depth-N5WDO747.js",
-      "bytes": 13929,
-      "sha256": "dae20dde550abd85ea178700a19a3681f9bcd8955809f2534ab8e1640f53c366"
-    },
-    {
-      "file": "public/minimalism-76QWO2YE.js",
-      "bytes": 8173,
-      "sha256": "f1e59702341b55e4270a1a8ed9624bbb382f105d3a112beb241fe6f2ccafa450"
-    },
-    {
-      "file": "public/money-mindset-VNDSHG2S.js",
-      "bytes": 11999,
-      "sha256": "e8cae0c4d9b0fe2e6dce359149ae66f46ccac263497ba9b24b2f70413f7c940b"
-    },
-    {
-      "file": "public/motivation-AIW4QTTR.js",
-      "bytes": 8461,
-      "sha256": "884b787c57c64767d1c74dfb9575a486d6c90fa847a0a1558dc2f3ad8b66291f"
-    },
-    {
-      "file": "public/motivation-profile-AS7OCB5H.js",
-      "bytes": 14976,
-      "sha256": "950a5dfb47f42fe3c3c1d717603fffa26f259de97754484b33bf8bc5101e66c3"
-    },
-    {
-      "file": "public/movie-personality-T47NJFHK.js",
-      "bytes": 8148,
-      "sha256": "726d467c756e4bc0629fe322735694e0d1ad760a3dbaf1a80697cbca2472275a"
-    },
-    {
-      "file": "public/music-personality-XTJI7OZ6.js",
-      "bytes": 8247,
-      "sha256": "abfa3f687327454c6528900b9430629ae78005a2cee1be5575466f5dc5e2a941"
-    },
-    {
-      "file": "public/musical-2CLW4JRL.js",
-      "bytes": 7903,
-      "sha256": "355bd9625d11de7cde644c9c642628396c54cd6608bf87bf40595d588e840648"
-    },
-    {
-      "file": "public/narcissism-XQUXWGH6.js",
-      "bytes": 8727,
-      "sha256": "1426eb8bd3bde6517dad8ea8416596d3cd5837d5ce81d3c19f0b47704c779485"
-    },
-    {
-      "file": "public/naturalistic-AZ4UB2JM.js",
-      "bytes": 8256,
-      "sha256": "2797afd942da99b98875e7fef88e51fc975183045e3dd648ef6218b3c141d83e"
-    },
-    {
-      "file": "public/nutrition-awareness-W4FWK6XU.js",
-      "bytes": 13484,
-      "sha256": "1f8b640c0a1b7220cc267b5491e145a95de8aa8e215cc8188c5ed01f94e4d83b"
-    },
-    {
-      "file": "public/ocd-X3DXJGYH.js",
-      "bytes": 8551,
-      "sha256": "f916744e4b2cff5d0bf8bf30bde7f2c412d88bf67b375e6c3d098e72ca1ab0f8"
-    },
-    {
-      "file": "public/online-social-JGRXVACX.js",
-      "bytes": 8754,
-      "sha256": "5e4f88577d9dbe337e7766b1a7cad30d3d588aadf2b1b0457b188d8503ad7dc9"
-    },
-    {
-      "file": "public/org-commitment-JWL7P4ER.js",
-      "bytes": 8768,
-      "sha256": "29aecdf0e00aa0d8ea7a64182cba1f2108cf4fda95e33be068700f3074c501b0"
-    },
-    {
-      "file": "public/parenting-style-2FTVQR3I.js",
-      "bytes": 16325,
-      "sha256": "03895faf9c2354d8b9afb9e8c8d21e4774fb1ac520e539e487e18cdbe613589c"
-    },
-    {
-      "file": "public/party-personality-O63TGF5J.js",
-      "bytes": 8353,
-      "sha256": "3e245c821f9ff60a7897d7c15ebe1ae9b3d78832770ad4faaf453aa3ae18253f"
-    },
-    {
-      "file": "public/people-pleasing-T33XKIBV.js",
-      "bytes": 8837,
-      "sha256": "60518d3409a27bad23115689089c514859ad87f47c56674daa27ef4f4cba3457"
-    },
-    {
-      "file": "public/perfectionism-CXNJXU5L.js",
-      "bytes": 8838,
-      "sha256": "562bf8b37745931f6565b1456ced279059d41d7cc733c3eaacdd6a18b7d08e3f"
-    },
-    {
-      "file": "public/personality-adaptation-GYNCD5FD.js",
-      "bytes": 14886,
-      "sha256": "f203a7e04b57e1d1593553f6f1f9d4d14553c1b6437329893eac2928bcb7ead3"
     },
     {
       "file": "public/personality-archetype-P6VPZDFS.js",
@@ -882,119 +257,9 @@
       "sha256": "4a4ed76bb1829889ef5733babcef4df30f1c32113bbbd4f54d08c80fec6be26b"
     },
     {
-      "file": "public/personality-depth-SUIUSG5L.js",
-      "bytes": 15817,
-      "sha256": "564adda02afc081b84e23040540dbd71beddd4609ac3f92c4504cd271f6b656c"
-    },
-    {
-      "file": "public/personality-essence-KQYBYQNL.js",
-      "bytes": 16097,
-      "sha256": "3cce69c9f4532dec58a447699204f9801a107882a4420b9a9b6e9d9f0d555e47"
-    },
-    {
-      "file": "public/personality-flexibility-NCSGCMRB.js",
-      "bytes": 11885,
-      "sha256": "deafb82a520b17247db81a514637133c2cd7b2be2806311a98b3de18638ebecc"
-    },
-    {
-      "file": "public/personality-integration-65ZMMPTJ.js",
-      "bytes": 17607,
-      "sha256": "24db926a8e0cfc1684071a6e35209cf88c4ad1fad89e3c8a06ceb0ab2f97c611"
-    },
-    {
-      "file": "public/personality-shadows-EV4MDU7T.js",
-      "bytes": 14309,
-      "sha256": "6bf1f1155761974b7403668a05de79305c545166793b841241aa69e3cbd93046"
-    },
-    {
-      "file": "public/persuasion-RWOHKFP7.js",
-      "bytes": 8563,
-      "sha256": "5d25602d263eef007993ea6a0534fc41a0972db4c98ca3d287d03d2a92a31220"
-    },
-    {
-      "file": "public/phobia-R2B3IY3E.js",
-      "bytes": 9463,
-      "sha256": "cbc7682b38b4314ff868e58abd6c5007cb07c61e3a3296dfd9cc124a2b6b0da5"
-    },
-    {
-      "file": "public/post-traumatic-growth-BUIDR3NM.js",
-      "bytes": 8892,
-      "sha256": "38d1180090a98882a581c9ea4f2fe4d3f313dae81947323512759f35af095cc1"
-    },
-    {
-      "file": "public/power-dynamics-3KEMSPNP.js",
-      "bytes": 8317,
-      "sha256": "97196284df44b4ddc9665b161ea9ce531708d4ad6785b0f0d8a4b9bd7fb2a104"
-    },
-    {
-      "file": "public/procrastination-XX2RNEIK.js",
-      "bytes": 8751,
-      "sha256": "cb30a200f0bbc1cf5d543106cbc318cb2ffba0727c0e9ae3d7acd406866804b2"
-    },
-    {
-      "file": "public/procrastination-depth-ZWUZT5LL.js",
-      "bytes": 14710,
-      "sha256": "433761dce83ec1eb5738323990dcafa4a654ea507970df3f1d3dd494f186c8ba"
-    },
-    {
-      "file": "public/procrastination-type-KINZ6VTR.js",
-      "bytes": 15308,
-      "sha256": "95a5995ab957f21a37ad05830b4c1f22754e2faa92fc6f3ce8abe06fae5b9b6d"
-    },
-    {
-      "file": "public/psychological-capital-VHUGMXFQ.js",
-      "bytes": 7238,
-      "sha256": "99cae9ddf92bbb104c66f9f4a6d2e4c289c45ce19f01130b0ed471fce7df4788"
-    },
-    {
-      "file": "public/psychological-resilience-MBX5L3KB.js",
-      "bytes": 9480,
-      "sha256": "defca527b58b0cdc4821a8804c91cb3b2c92277036706d0e733a805f59003821"
-    },
-    {
-      "file": "public/public-speaking-Y776Y7WV.js",
-      "bytes": 8552,
-      "sha256": "55fb2a1b078ae71514edcf51755fc4e4c82b1330fc2497276399d6dd301247e3"
-    },
-    {
-      "file": "public/questionnaire-room-LG2KRMC5.js",
-      "bytes": 133809,
-      "sha256": "fa964ccab5e4d46a3446819f3236f2585bffcc3988314ab5bc5e3cbd8d5a491d"
-    },
-    {
-      "file": "public/relationship-boundaries-W5XED7O2.js",
-      "bytes": 12312,
-      "sha256": "9479b878fcb9a86dba1c458e8db05f283a107fc867f796654a39f46b9f9e4eda"
-    },
-    {
-      "file": "public/relationship-dynamics-DG252JFW.js",
-      "bytes": 15567,
-      "sha256": "1fa3e1cd44c793010db55abf1cb3f8b4da2d77d232744f5911b943478ff911f5"
-    },
-    {
-      "file": "public/relationship-expectations-MW5HU5BO.js",
-      "bytes": 14692,
-      "sha256": "e1dab0aee0b056589d57fac7402e096b4c90533e8f979ebaf3f932c474e587b1"
-    },
-    {
-      "file": "public/relationship-health-5SD5XE4A.js",
-      "bytes": 13494,
-      "sha256": "45a8e9a66f246dab1855bf9ff83cba38362c5edb891c608997b9580f961c8fdf"
-    },
-    {
-      "file": "public/resilience-3AH6LF5T.js",
-      "bytes": 9660,
-      "sha256": "5f3f79c4af6adefdf092bd8ece2010640238004cceaeb59da03bb487bfc05797"
-    },
-    {
-      "file": "public/resilience-pattern-QLRLCLPQ.js",
-      "bytes": 17085,
-      "sha256": "fab9a4fcf57e27cabfc3c529750e5fb70d96a70d92fabf679ae9553812d342f9"
-    },
-    {
-      "file": "public/risk-taking-T4DOE7IP.js",
-      "bytes": 7918,
-      "sha256": "20e472337b1652fa002c97af868648ab316bea79aab48c1002a467c3c581ec66"
+      "file": "public/questionnaire-room-EITTEIZT.js",
+      "bytes": 48625,
+      "sha256": "f153ebadfbc3d55025bc60a289381232c43232761f933424a6110ff7517317b5"
     },
     {
       "file": "public/self-compassion-EONMERZ7.js",
@@ -1007,91 +272,6 @@
       "sha256": "2e9138de137cb74aad0b2a3a28efbf4dbf79fed325acb2e491a14b2b4ea75c32"
     },
     {
-      "file": "public/self-efficacy-VN2BGFZE.js",
-      "bytes": 6308,
-      "sha256": "c4e0e9d175bd3f4bc2d456522780bf20f58975ca6b4a6144bdf9b3444d6f7a01"
-    },
-    {
-      "file": "public/self-esteem-BWUJUD6X.js",
-      "bytes": 12605,
-      "sha256": "0c1441f7c989b76bfd54df920dfb9803d1273fe7015bb9a3787f49b8fc03e8ea"
-    },
-    {
-      "file": "public/self-sabotage-FWI6AAPV.js",
-      "bytes": 14069,
-      "sha256": "febc9c9c26bd392d4f4865e07c9dea54237d43c54c125fdcbff78e2f922ee894"
-    },
-    {
-      "file": "public/self-talk-256XRNNR.js",
-      "bytes": 12209,
-      "sha256": "920ce17e98d350032ed1dbf8c09bfdd0a4ba53594dc17d307fe44e76acd01633"
-    },
-    {
-      "file": "public/self-worth-QEHBL7W2.js",
-      "bytes": 8188,
-      "sha256": "0bcfdd6d2d87c2e765238c1fdff059778ea70f1e69bc9c0b7491e129204a4475"
-    },
-    {
-      "file": "public/sleep-hygiene-L2IVUONA.js",
-      "bytes": 13591,
-      "sha256": "20a3ed681a977f6cecbff2df877580dd97e7618c175fa23ff2696c7a2c8a394a"
-    },
-    {
-      "file": "public/sleep-quality-HLDEEFA2.js",
-      "bytes": 7817,
-      "sha256": "2c920cf8b7ed7563fed83d59f8fb22d53d98702b083669689cd7072f4b489216"
-    },
-    {
-      "file": "public/social-anxiety-YSCTOENK.js",
-      "bytes": 8652,
-      "sha256": "ef40bdc045074675d5ad4b6609e9aafea1cfec31dc0f4f702955b0fe336f0376"
-    },
-    {
-      "file": "public/social-authenticity-LR2I5W4I.js",
-      "bytes": 13901,
-      "sha256": "9d8f881bc101fbc4c5fddf8dd6dba4274ab2a45b7a6210c8ba8aabc4f581c086"
-    },
-    {
-      "file": "public/social-battery-QXULNGMC.js",
-      "bytes": 12282,
-      "sha256": "6718cd824b5970ee5f203cb2adde96eeec63485fb23e138e23531b4418dcf8d1"
-    },
-    {
-      "file": "public/social-competence-MU2OSSZR.js",
-      "bytes": 15014,
-      "sha256": "187a0e1da2f2d0dd56641e3cf9c0a8c6fc421d7f4a458a159f674c18e560fae9"
-    },
-    {
-      "file": "public/social-intelligence-V6C4TCYH.js",
-      "bytes": 8832,
-      "sha256": "7a6772b388151b99c05452f3ac174204f681e432e6af617d4b9fafc9d26d9e8b"
-    },
-    {
-      "file": "public/social-media-5FQTKE7J.js",
-      "bytes": 8829,
-      "sha256": "8d0f7fa81873534defa691b286bcb0076a8a142fabf2dbb876fa032893c3ed08"
-    },
-    {
-      "file": "public/social-media-personality-3YQTBFMJ.js",
-      "bytes": 15301,
-      "sha256": "817ba3ec0491502dd08fb0268c4f2d1808ee7fe9665c7d3e5e8529d7078451f5"
-    },
-    {
-      "file": "public/social-network-JHACYJJI.js",
-      "bytes": 8396,
-      "sha256": "1d4db7492a55b33be2e748bcf4e49c8cd656334ce651f3a12b1b0abf4baee094"
-    },
-    {
-      "file": "public/social-skills-MR37STFK.js",
-      "bytes": 8202,
-      "sha256": "b540c45f61d8f027b73dc12610e486933d8964630146d9bde76c2d7cb15e6d5e"
-    },
-    {
-      "file": "public/spatial-TF65HMG6.js",
-      "bytes": 8184,
-      "sha256": "435512aece1e4a7670bafd171392084e319704aa6cb89cf7c52fe869dfe71453"
-    },
-    {
       "file": "public/station.css",
       "bytes": 38514,
       "sha256": "7d5cab48b6fa78796fe212aab6c2f134c0a85e92401a678dd4d0264088d738d6"
@@ -1099,22 +279,12 @@
     {
       "file": "public/station.js",
       "bytes": 267237,
-      "sha256": "436ae1e62754b5579c83558915c89c3b4f0915116fd955288fdfd2b1184b4a0c"
+      "sha256": "b0a6b844440cb4488d54ec259311439eefc5e2d6096dafc271a7c5685029b39c"
     },
     {
       "file": "public/station.js.LEGAL.txt",
       "bytes": 934,
       "sha256": "b0f578720c3cda257868108d7295bb78a4535609648dccc4116da960f61520a8"
-    },
-    {
-      "file": "public/stress-GFJ3GF7R.js",
-      "bytes": 11640,
-      "sha256": "49a9b412da98270cf123c7172a5d074f3fea2c350b725fc45c7da993fb32cc6e"
-    },
-    {
-      "file": "public/stress-coping-NGX2CJE7.js",
-      "bytes": 14051,
-      "sha256": "50bf8584df09aad6cd76c544b86c28bfabb464cb755f618c74235fe3e1cc1ab2"
     },
     {
       "file": "public/stress-resilience-NOHNHT4D.js",
@@ -1127,51 +297,6 @@
       "sha256": "fdadfb2d015e356394fabf0d24612b184519b12b201fc20fd36d5bbe836bdde3"
     },
     {
-      "file": "public/stress-signature-5ZQ2J2JJ.js",
-      "bytes": 14610,
-      "sha256": "e8d762f8df15e4c40054d6d0a5ae39df369028adc82c5d656bbe40d7bc21a4c8"
-    },
-    {
-      "file": "public/stress-tolerance-SO7CXXSW.js",
-      "bytes": 8438,
-      "sha256": "68e8b5bcf19a4c9ebd843b04faeb66eca29eb0b61ed55f527b426414477f5dcb"
-    },
-    {
-      "file": "public/tarot-personality-AI53BNFG.js",
-      "bytes": 7635,
-      "sha256": "287dd9505cc09653343804f3374f903361cafb0ccdba3248a31d8066325b0c29"
-    },
-    {
-      "file": "public/temperament-6YJJJ5AH.js",
-      "bytes": 14275,
-      "sha256": "2b869bee0f52bfbafd0664a84c0e0b8f37f5bcecb458c6a6e71eadba3855d550"
-    },
-    {
-      "file": "public/time-management-QOVDYSPX.js",
-      "bytes": 8226,
-      "sha256": "2195a2517597a8d14c101664485f6e4eb5cbd3a412520357f2897f8400ef300b"
-    },
-    {
-      "file": "public/travel-style-QZIBYOQQ.js",
-      "bytes": 8581,
-      "sha256": "5bed5862f021844dc5e42cccea9da930bc7dedab3f8f5ad61a111a18ad15a89e"
-    },
-    {
-      "file": "public/trust-N67ZYPWH.js",
-      "bytes": 8229,
-      "sha256": "14f160e75f2d7fb449f813ed5c68a7504f9f93edae61c2cdb048874a5dd4b22b"
-    },
-    {
-      "file": "public/verbal-ZNU4WJSV.js",
-      "bytes": 7881,
-      "sha256": "50cc9ee3cb07116cad407cc4c1929ab21a9043c121be40e506fc1423c008dbb9"
-    },
-    {
-      "file": "public/work-life-balance-U4CCVBA2.js",
-      "bytes": 8600,
-      "sha256": "05aa23b4513909e0bf953c8856a187301160412cc18dc7ed1b571ed47733f05c"
-    },
-    {
       "file": "public/work-style-BMY424CG.js",
       "bytes": 4326,
       "sha256": "9527429cbf6c7ae5e99c64161c73330a58efbea7b10fc2bc11a3e61ca9d44126"
@@ -1180,16 +305,6 @@
       "file": "public/work-style-HEPWBZSS.js",
       "bytes": 85,
       "sha256": "d2d48bb6eed4cdd9c39e29f13b21218a76348702dbe568639ce755097e193005"
-    },
-    {
-      "file": "public/work-values-RSVJPVVA.js",
-      "bytes": 9724,
-      "sha256": "b441acecc37a0b3ed2a8523910c4ea30737840e810ffb4700458ab743f7fc1f1"
-    },
-    {
-      "file": "public/zodiac-match-4BQ75P2M.js",
-      "bytes": 8052,
-      "sha256": "c4b2dcd689ac5b14e1a3690422f144772a7ae0914c132fe9bc1bbb33500b728c"
     },
     {
       "file": "templates/dfacm_wellbeing.html",
