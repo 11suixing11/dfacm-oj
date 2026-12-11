@@ -31,3 +31,11 @@ Hydro PID `209446` → `236430`；评测、sandbox 和 Caddy 保持在线且 PID
 最终构建 manifest SHA-256 为 `01601a3eab6ca2ace438175b36d452a68e6b5b7ba9908666bcacb2f928fd615f`。最终公网源码下载及两份生产副本一致：18,060,582 字节，SHA-256 `4100a82dcbddbc313e3fc22b45a1d434c41341d941e2e8fb33f036389ef01023`。前文第一批哈希保留为历史。补发证据在 `qa/wellbeing-anchor-2026-12-11/`。
 
 Git 对 `plugin-dfacm-wellbeing/` 的构建副本关闭文本换行转换，避免 Windows 原始许可文本的字节被归一化后与 manifest 不符；逐文件核对 Git 索引中的实际字节，确保仓库发布副本可直接按清单校验。
+
+## 最终生产与仓库验证
+
+两组匿名公网 Chrome 会话完成七组功能检查，覆盖主站外壳、16 份问卷、真实分块与评分、明确保存/刷新后主动恢复/删除、原生双主题与 320–1920px 布局、真实训练和题目往返、节点卸载恢复、返回地址校验与无 JavaScript 入口。模块内问卷展开、关闭后重开及查询参数保留已补验。
+
+页面脚本错误、站内失败请求和网络写请求为 0。题目页第三方头像 `cn.gravatar.com` 出现三次 DNS 解析失败，切页还取消了未结束的背景图请求；这些外部和导航情况保留在原始报告。最终汇总为 `qa/wellbeing-embedding-2026-12-11/production-browser-final.json`。登录态、认证编辑器、真实提交和完整原生 PJAX 流程仍不在本次验收范围。
+
+源仓库 `26def94` 已同步且 [CI 全部通过](https://github.com/11suixing11/dfacm-wellbeing/actions/runs/48736113140)，主仓库发布副本 `73e1230` 也已同步；Git 索引中 239 个 manifest 文件的原始字节全部匹配。主仓库 [CI](https://github.com/11suixing11/dfacm-oj/actions/runs/48736357882) 的仓库、采集器和密钥检查通过，日历已有测试 `a broken data file falls back to the last good copy and flags itself` 仍因读取 `undefined.id` 失败，改动前批次同样失败；本次没有改动或发布日历代码。
